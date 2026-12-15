@@ -56,10 +56,71 @@ $("copyBank").onclick=async()=>{
 }
 const time=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
 const empty=(icon,msg)=>'<div class="empty"><span>'+art(icon)+'</span>'+msg+'</div>'
+const rate=1500,goal=Number($("goal").textContent)*rate
+$("target").textContent="목표 "+won(goal)
+const hero=document.querySelector(".hero"),track=$("fill").parentNode
+const reduced=matchMedia("(prefers-reduced-motion: reduce)")
+let previous=0,frame
+function drawStream(from,to){
+ cancelAnimationFrame(frame)
+ const {left,width}=track.getBoundingClientRect(),screenWidth=document.documentElement.clientWidth
+ if(!width||!screenWidth)return
+ const first=screenWidth-left
+ // Bound the visual length for extreme balances while keeping the exact total.
+ const end=Math.min(width*to,first+32*screenWidth)
+ const start=Math.min(width*from,end)
+ const layer=document.createElement("div")
+ layer.className="stream"
+ layer.style.left=-left+"px"
+ layer.style.width=screenWidth+"px"
+ const lines=[]
+ for(let offset=0;offset<end;){
+  const line=document.createElement("i"),capacity=offset?screenWidth:first
+  line.style.left=(offset?0:left)+"px"
+  line.style.backgroundPosition="0 0, "+(-offset)+"px 0"
+  layer.append(line)
+  lines.push({line,offset,capacity})
+  offset+=capacity
+ }
+ track.replaceChildren($("fill"),layer)
+ track.style.height=(lines.length*32-6)+"px"
+ const duration=reduced.matches||end===start?0:Math.min(2200,500+900*(end-start)/width)
+ const began=performance.now()
+ function paint(now){
+  const t=duration?Math.min(1,Math.max(0,(now-began)/duration)):1
+  const distance=start+(end-start)*(1-(1-t)**2)
+  for(const {line,offset,capacity} of lines){
+   const length=Math.min(capacity,Math.max(0,distance-offset))
+   line.hidden=length<=0
+   line.style.width=length+"px"
+   line.classList.toggle("tip",length<capacity)
+  }
+  if(t<1)frame=requestAnimationFrame(paint)
+ }
+ paint(began)
+}
+function updateGoal(fraction){
+ if(fraction===previous)return
+ const achieved=fraction>=1
+ hero.classList.toggle("achieved",achieved)
+ $("thanks").hidden=!achieved
+ if(achieved)drawStream(previous>=1?previous:.8,fraction)
+ else if(previous>=1){
+  cancelAnimationFrame(frame)
+  track.replaceChildren($("fill"))
+  track.style.height=""
+ }
+ previous=fraction
+}
+function resizeStream(){if(previous>=1)drawStream(previous,previous)}
+window.addEventListener("resize",resizeStream)
+reduced.addEventListener("change",resizeStream)
 function render(){
- const sum=balance,pct=sum/340500*100
- $("raised").textContent="$"+(Math.floor(sum/15)/100).toLocaleString("en-US",{maximumFractionDigits:2})
- $("ratio").textContent=(Math.floor(pct*10)/10)+"%"
+ const sum=balance,pct=sum/goal*100
+ $("raised").textContent="$"+(Math.floor(sum*100/rate)/100).toLocaleString("en-US",{maximumFractionDigits:2})
+ $("ratio").textContent=(Math.floor(sum*1000/goal)/10)+"%"
+ updateGoal(sum/goal)
+ track.setAttribute("aria-valuetext",$("ratio").textContent+" 달성")
  $("fill").style.width=Math.min(pct,100)+"%"
  $("fill").parentNode.setAttribute("aria-valuenow",Math.min(pct,100))
  $("total").textContent=won(sum)+" 모였어요"
@@ -104,6 +165,8 @@ $("more").onclick=()=>{limit+=10;render()}
 function deadline(now){
  const d=Math.ceil((Date.parse("2026-12-28T00:00:00+09:00")-now)/86400000)
  closed=d<=0
+ const message=closed?"함께해 주신 덕분에 생일 선물이 완성됐어요. 정말 고마워요!":"정말 고마워요! 그런데 아직 끝난 게 아니에요.\n이왕 이렇게 된 거, 진행 바를 어디까지 밀어볼까요?"
+ if($("message").textContent!==message)$("message").textContent=message
  $("dday").textContent=closed?"마감":"D-"+d
  $("join").disabled=closed
  if(closed){displayAccount("");$("join").textContent="펀딩이 마감됐어요";if(dialog.open)dialog.close()}

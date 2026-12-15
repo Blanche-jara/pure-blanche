@@ -112,3 +112,39 @@ dialog{max-height:90dvh}
  .rank .special bdi{grid-row:1/3}
 }
 @media(prefers-reduced-motion:reduce){.reward,.gold::before{animation:none}}
+.achieved{row-gap:20px}
+.achieved .info{display:contents}
+.achieved .progress,.achieved .actions{grid-column:1/-1;min-width:0}
+.achieved .money{margin-top:0;padding-top:14px;flex-wrap:wrap}
+
+.achieved .won{margin-bottom:0;flex-wrap:wrap;gap:4px}
+#thanks{margin-top:22px;padding:16px;border:var(--edge);border-radius:14px;background:linear-gradient(115deg,#fff3b0,#ffe0ec);box-shadow:3px 3px var(--ink)}
+#thanks h2{font-size:25px;letter-spacing:-.05em}
+#message{margin:8px 0 0;font-size:16px;font-weight:650;line-height:1.55;white-space:pre-line;word-break:keep-all;color:var(--ink)}
+@media(min-width:901px){
+ .achieved .gallery{min-height:302px}
+ .achieved .actions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+ .achieved #bank:not([hidden]){margin:0;flex:1}
+ .achieved #bank[hidden]+#join{grid-column:1/-1}
+}
+.achieved .track{position:relative;overflow:visible;background:none;border:0;pointer-events:none}
+.achieved #fill{display:none}
+.stream{position:absolute;top:0;bottom:0;overflow:hidden}
+.stream i{position:relative;height:26px;margin-bottom:6px;border-block:var(--edge);box-shadow:inset 0 4px #ffffff66,inset 0 -4px #69285827;background:repeating-linear-gradient(-45deg,#ffffff40 0 7px,transparent 7px 17px),repeating-linear-gradient(90deg,#ff77ae,#ffac6c 96px,#ffe069 192px,#68edbb 288px,#70caff 384px,#be95ff 480px,#ff77ae 576px);background-size:auto,576px 100%}
+.stream i:not([hidden]){display:block}
+.stream i:first-child{border-left:var(--edge);border-radius:16px 0 0 16px}
+.stream i.tip{border-right:var(--edge);border-top-right-radius:16px;border-bottom-right-radius:16px}
+.achieved .track::after{content:"";position:absolute;right:0;top:-4px;height:34px;border-left:3px dashed var(--ink)}
+.achieved .track::before{content:"";position:absolute;z-index:1;right:-7px;top:5px;width:16px;height:16px;background:#fff799;box-shadow:0 0 0 2px var(--ink);transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+ .achieved #thanks h2 span{animation:cheer .55s ease-in-out 2 alternate}
+ @keyframes cheer{to{transform:translateY(-7px) rotate(-14deg) scale(1.15)}}
+}
+@media(max-width:420px){
+ .achieved .money{font-size:16px;gap:6px}
+
+ .achieved .money b{font-size:19px}
+ .achieved strong{font-size:28px}
+ .achieved .won{font-size:13px}
+ #message{font-size:15px}
+}
