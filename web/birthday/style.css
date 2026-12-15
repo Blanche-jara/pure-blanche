@@ -56,8 +56,8 @@ small{font-weight:650;color:#766f79}
 .item span{width:26px;text-align:center}
 .item time{font-size:13px;color:#756f78;font-weight:450}
 #more{margin:14px auto 0;font-size:14px}
-footer{text-align:center;color:#756975;padding:30px 0;font-size:14px;line-height:1.8}
-footer i{padding:0 6px}
+
+
 dialog{max-width:min(410px,92vw);text-align:center;color:inherit}
 dialog::backdrop{background:#26182a77}
 form button{position:absolute;top:15px;right:15px;border:0;box-shadow:none;font-size:24px;padding:5px 10px}
@@ -68,7 +68,7 @@ body{width:min(92%,600px)}header{height:86px}.brand{font-size:23px;gap:6px}.bran
 .hero,.boards{grid-template-columns:100%;gap:21px}.boards{margin-top:21px}.card{padding:18px;border-radius:19px;box-shadow:3px 4px}
 .gallery{min-height:auto;height:auto;aspect-ratio:1.5}.sticker{width:62px;left:-11px;top:-12px}
 .info{padding:0 0 4px}h1{margin-top:11px}p{font-size:16px}.money{margin-top:17px;padding-top:12px}.won{margin-bottom:18px}
-h2{font-size:19px;gap:6px}small{font-size:12px}.item{gap:6px;font-size:14px}footer{font-size:12px}
+h2{font-size:19px;gap:6px}small{font-size:12px}.item{gap:6px;font-size:14px}
 }
 @media(max-width:380px){#sharing svg{display:none}.item time{font-size:11px}h1{font-size:26px}.money{font-size:16px}strong{font-size:30px}}
 
@@ -78,3 +78,11 @@ h2{font-size:19px;gap:6px}small{font-size:12px}.item{gap:6px;font-size:14px}foot
 #copyBank svg{width:16px;height:16px}
 @media(max-width:380px){#copyBank svg{display:none}#copyBank{padding:9px}#bank:not([hidden]){padding:10px}}
 .item bdi{overflow-wrap:anywhere;min-width:0}.item time,.item b{flex-shrink:0}
+main{padding-bottom:44px}
+#about{width:32px;height:32px;flex:none;border-radius:50%;padding:0;background:#ffe787;box-shadow:1.5px 2px var(--ink);font-size:21px;font-weight:900;letter-spacing:0}
+#about:hover{background:#fff1af}
+dialog p{word-break:keep-all}
+dialog{max-height:90dvh}
+@media(max-width:420px){#about{width:28px;height:28px;font-size:18px}#sharing{padding:9px;gap:5px}.brand{font-size:21px}}
+@media(max-width:350px){.brand{font-size:19px;gap:5px}.brand span{width:28px}#sharing{padding:8px;font-size:13px}}
+

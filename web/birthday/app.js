@@ -31,6 +31,13 @@ function modal(title,text,value,label){
  dialog.close()}
  dialog.showModal()
 }
+$("about").onclick=()=>modal("이 웹사이트는 뭔가요?",`안녕하세요, 류민서입니다!
+
+올해 생일 선물은 딱 하나만 받기로 했습니다. 바로 이 키보드, Keychron Orca Echo를 지를 생각입니다. 두 쪽으로 갈라져 있긴 한데 하나로 쳐주세요.
+
+문제는 제 취향이 제 지갑보다 비싸다는 겁니다. 여러분의 도움이 필요합니다.
+
+이 링크가 어쩌다 여기까지 흘러왔는지는 모르겠지만, 기왕 오신 김에 한 푼 적선해 주시면 감사하겠습니다. 타자 칠 때마다 생각할게요.`)
 $("sharing").onclick=()=>modal("생일 펀딩 공유하기",location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname)?"로컬 미리보기예요. 배포 후 링크를 공유할 수 있어요.":location.href,location.protocol==="file:"?"":location.href,"링크 복사")
 $("join").onclick=()=>modal("생일 선물 보태기",(account?"우리은행 "+account:"아직 입금 계좌를 준비하고 있어요.")+"\n\n송금할 금액을 정한 뒤 계좌번호를 복사해 은행 앱에서 보내주세요.",account.replaceAll("-",""),"계좌번호 복사")
 function displayAccount(number){
@@ -103,7 +110,7 @@ async function refresh(){
  if(!loaded||balance!==data.balance||JSON.stringify(data.gifts)!==JSON.stringify(gifts)){balance=data.balance;gifts=data.gifts;render()}
  loaded=true
  $("status").className=closed?"":"live"
- $("status").textContent=closed?"마감":"5초마다 갱신"
+ $("status").textContent=closed?"마감":"실시간 갱신"
  if(data.lastAt===null&&!closed)$("total").textContent="첫 입금 알림 대기 중"
  }catch{
  $("status").className=""
