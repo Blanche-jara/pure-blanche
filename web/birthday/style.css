@@ -86,15 +86,19 @@ dialog{max-height:90dvh}
 @media(max-width:420px){#about{width:28px;height:28px;font-size:18px}#sharing{padding:9px;gap:5px}.brand{font-size:21px}}
 @media(max-width:350px){.brand{font-size:19px;gap:5px}.brand span{width:28px}#sharing{padding:8px;font-size:13px}}
 
-.item.special{--edgeColor:#ffafd0;--surface:#ffecf6;--accent:#ac2064;position:relative;isolation:isolate;border-bottom:0;padding:9px 10px;gap:8px;margin:7px 0;min-height:60px;border-radius:13px;background:linear-gradient(105deg,var(--surface),#fffafd 60%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--edgeColor);overflow:hidden}
-.item.royal{--edgeColor:#edb444;--surface:#ffe7a3;--accent:#914204;background:linear-gradient(110deg,#ffdf78,#fff8d9 33%,#fff4dc 65%,#ffe18a)}
+.item.special{position:relative;isolation:isolate;border-bottom:0;padding:9px 10px;gap:8px;margin:7px 0;min-height:60px;border-radius:13px;background:linear-gradient(105deg,var(--surface),#fffafd 60%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--edgeColor);overflow:hidden}
+.item.gold{--edgeColor:#edb444;--surface:#ffe7a3;--accent:#914204;background:linear-gradient(110deg,#ffdf78,#fff8d9 33%,#fff4dc 65%,#ffe18a)}
 .item.special b{color:var(--accent);font-weight:850}
 .item.special bdi{font-weight:800}
 .item.special time{color:#62505c}
 .item.special span{flex:none}
-.reward{flex:none;width:64px;height:40px;background:url(rewards.svg) 0 0/800% 200% no-repeat;image-rendering:pixelated;animation:pixel-play 1.32s steps(8,end) infinite}
-.royal .reward{background-position-y:100%}
-.royal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 40%,#ffffffa6 47%,#ffffff33 49%,#ffffffab 51%,transparent 56%);transform:translateX(-100%);animation:gold-shine 4.2s ease-in-out infinite}
+.reward{flex:none;width:64px;height:40px;background:url(podium.svg) 0 0/800% 300% no-repeat;image-rendering:pixelated;animation:pixel-play 1.32s steps(8,end) infinite}
+.item.silver{--edgeColor:#9db3d0;--surface:#d7e6fa;--accent:#385d8e}
+.item.bronze{--edgeColor:#e8a578;--surface:#ffdbbf;--accent:#934422}
+.rank .special span{background:var(--surface);border:1.5px solid var(--edgeColor);border-radius:8px;color:var(--accent);font-weight:900;line-height:24px}
+.silver .reward{background-position-y:50%;animation-duration:1.58s}
+.bronze .reward{background-position-y:100%;animation-duration:1.84s}
+.gold::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 40%,#ffffffa6 47%,#ffffff33 49%,#ffffffab 51%,transparent 56%);transform:translateX(-100%);animation:gold-shine 4.2s ease-in-out infinite}
 @keyframes pixel-play{to{background-position-x:114.285714%}}
 @keyframes gold-shine{0%,25%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
 @media(max-width:520px),(min-width:901px) and (max-width:1050px){
@@ -107,5 +111,4 @@ dialog{max-height:90dvh}
  .special b{grid-column:4}
  .rank .special bdi{grid-row:1/3}
 }
-@media(prefers-reduced-motion:reduce){.reward,.royal::before{animation:none}}
-
+@media(prefers-reduced-motion:reduce){.reward,.gold::before{animation:none}}

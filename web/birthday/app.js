@@ -70,7 +70,10 @@ function render(){
   entry[1]+=g.won
   scores.set(g.person,entry)
  }
- function item(name,cash,icon,ts){
+ const leaders=[...scores.entries()].sort(([,a],[,b])=>b[1]-a[1]||a[0].localeCompare(b[0],"ko")).slice(0,5)
+ const places=new Map(leaders.map(([person],i)=>[person,i+1]))
+ const awards=["gold","silver","bronze"]
+ function item(name,cash,icon,place,ts){
  const node=document.createElement("div")
  node.className="item"
  const symbol=document.createElement("span"),amount=document.createElement("b")
@@ -79,23 +82,22 @@ function render(){
  const label=document.createElement("bdi")
  label.textContent=name
  node.append(symbol,label)
- if(cash>=50000){
-  const top=cash>=100000
-  node.classList.add("special",top?"royal":"gem")
+ if(awards[place-1]){
+  node.classList.add("special",awards[place-1])
   const sprite=document.createElement("i")
   sprite.className="reward"
   sprite.setAttribute("role","img")
-  sprite.setAttribute("aria-label",top?"10만 원 이상 선물":"5만 원 이상 선물")
+  sprite.setAttribute("aria-label","선물 랭킹 "+place+"위")
   node.append(sprite)
  }
  if(ts){const t=document.createElement("time");t.textContent=time.format(ts);node.append(t)}
  node.append(amount)
  return node
  }
- $("list").replaceChildren(...gifts.slice(0,limit).map(g=>item(g.nick||"익명",g.won,art("heart"),g.ts)))
+ $("list").replaceChildren(...gifts.slice(0,limit).map(g=>item(g.nick||"익명",g.won,art("heart"),places.get(g.person),g.ts)))
  if(!gifts.length)$("list").innerHTML=empty("mail","아직 도착한 선물이 없어요.<br>첫 번째 선물을 기다리고 있어요!")
  $("more").hidden=gifts.length<=limit
- $("ranking").replaceChildren(...[...scores.values()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ko")).slice(0,5).map(([name,n],i)=>item(name,n,["🥇","🥈","🥉","4","5"][i])))
+ $("ranking").replaceChildren(...leaders.map(([, [name,n]],i)=>item(name,n,String(i+1),i+1)))
  if(!scores.size)$("ranking").innerHTML=empty("crown","첫 번째 주인공은 누구일까요?<br>입금자별 누적 금액으로 순위를 매겨요.")
 }
 $("more").onclick=()=>{limit+=10;render()}
