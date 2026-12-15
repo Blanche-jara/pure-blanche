@@ -38,7 +38,7 @@ $("about").onclick=()=>modal("이 웹사이트는 뭔가요?",`안녕하세요, 
 문제는 제 취향이 제 지갑보다 비싸다는 겁니다. 여러분의 도움이 필요합니다.
 
 이 링크가 어쩌다 여기까지 흘러왔는지는 모르겠지만, 기왕 오신 김에 한 푼 적선해 주시면 감사하겠습니다. 타자 칠 때마다 생각할게요.`)
-const shareUrl=hosted?"https://pure-blanche.com/birthday/?share=gift":location.href
+const shareUrl=hosted?"https://pure-blanche.com/birthday/?share=cake":location.href
 $("sharing").onclick=()=>modal("생일 펀딩 공유하기",hosted?shareUrl:"로컬 미리보기예요. 배포 후 링크를 공유할 수 있어요.",hosted?shareUrl:"","링크 복사")
 $("join").onclick=()=>modal("생일 선물 보태기",(account?"우리은행 "+account:"아직 입금 계좌를 준비하고 있어요.")+"\n\n송금할 금액을 정한 뒤 계좌번호를 복사해 은행 앱에서 보내주세요.",account.replaceAll("-",""),"계좌번호 복사")
 function displayAccount(number){
