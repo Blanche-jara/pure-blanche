@@ -77,3 +77,4 @@ h2{font-size:19px;gap:6px}small{font-size:12px}.item{gap:6px;font-size:14px}foot
 #copyBank{font-size:15px;padding:9px 13px;gap:5px;border-radius:10px}
 #copyBank svg{width:16px;height:16px}
 @media(max-width:380px){#copyBank svg{display:none}#copyBank{padding:9px}#bank:not([hidden]){padding:10px}}
+.item bdi{overflow-wrap:anywhere;min-width:0}.item time,.item b{flex-shrink:0}

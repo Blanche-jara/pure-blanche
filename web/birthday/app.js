@@ -32,7 +32,7 @@ function modal(title,text,value,label){
  dialog.showModal()
 }
 $("sharing").onclick=()=>modal("생일 펀딩 공유하기",location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname)?"로컬 미리보기예요. 배포 후 링크를 공유할 수 있어요.":location.href,location.protocol==="file:"?"":location.href,"링크 복사")
-$("join").onclick=()=>modal("생일 선물 보태기",(account?"우리은행 "+account:"아직 입금 계좌를 준비하고 있어요.")+"\n\n받는 분 통장 표시에 ‘생일토끼’처럼 생일 뒤에 공개할 별명을 붙여주세요.\n한글·영문·숫자 1~6자, 공백 없이 입력해 주세요.\n\n같은 별명은 합산하고 별명이 없으면 익명으로 표시해요. 금액과 거래 시각은 공개될 수 있어요."+(hosted?"\n\n현재 자동 집계 준비 중으로 송금 직후에는 내역이 표시되지 않아요.":""),account.replaceAll("-",""),"계좌번호 복사")
+$("join").onclick=()=>modal("생일 선물 보태기",(account?"우리은행 "+account:"아직 입금 계좌를 준비하고 있어요.")+"\n\n송금할 금액을 정한 뒤 계좌번호를 복사해 은행 앱에서 보내주세요."+(hosted?"\n\n현재 자동 집계 준비 중으로 송금 직후에는 내역이 표시되지 않아요.":""),account.replaceAll("-",""),"계좌번호 복사")
 function displayAccount(number){
  account=/^[0-9]{4}-[0-9]{3}-[0-9]{6}$/.test(number)?number:""
  $("bank").hidden=!account||closed
@@ -57,14 +57,20 @@ function render(){
  $("total").textContent=won(sum)+" 모였어요"
  $("count").textContent=gifts.length
  const scores=new Map()
- for(const g of gifts)if(g.nick)scores.set(g.nick,(scores.get(g.nick)||0)+g.won)
+ for(const g of gifts)if(g.nick && g.person){
+  const entry=scores.get(g.person)||[g.nick,0]
+  entry[1]+=g.won
+  scores.set(g.person,entry)
+ }
  function item(name,cash,icon,ts){
  const node=document.createElement("div")
  node.className="item"
  const symbol=document.createElement("span"),amount=document.createElement("b")
  symbol.innerHTML=icon
  amount.textContent=won(cash)
- node.append(symbol,name)
+ const label=document.createElement("bdi")
+ label.textContent=name
+ node.append(symbol,label)
  if(ts){const t=document.createElement("time");t.textContent=time.format(ts);node.append(t)}
  node.append(amount)
  return node
@@ -72,8 +78,8 @@ function render(){
  $("list").replaceChildren(...gifts.slice(0,limit).map(g=>item(g.nick||"익명",g.won,art("heart"),g.ts)))
  if(!gifts.length)$("list").innerHTML=empty("mail","아직 도착한 선물이 없어요.<br>첫 번째 선물을 기다리고 있어요!")
  $("more").hidden=gifts.length<=limit
- $("ranking").replaceChildren(...[...scores].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ko")).slice(0,5).map(([name,n],i)=>item(name,n,["🥇","🥈","🥉","4","5"][i])))
- if(!scores.size)$("ranking").innerHTML=empty("crown","첫 번째 주인공은 누구일까요?<br>별명별 누적 금액으로 순위를 매겨요.")
+ $("ranking").replaceChildren(...[...scores.values()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ko")).slice(0,5).map(([name,n],i)=>item(name,n,["🥇","🥈","🥉","4","5"][i])))
+ if(!scores.size)$("ranking").innerHTML=empty("crown","첫 번째 주인공은 누구일까요?<br>입금자별 누적 금액으로 순위를 매겨요.")
 }
 $("more").onclick=()=>{limit+=10;render()}
 function deadline(now){
@@ -114,7 +120,8 @@ if(hosted){
  $("ratio").textContent="—"
  $("count").textContent=""
  $("list").innerHTML=empty("mail","입금 내역 자동 집계를 준비 중이에요.<br>송금 후 바로 표시되지 않아요.")
- $("ranking").innerHTML=empty("crown","집계가 시작되면 별명별 누적 금액으로<br>순위를 보여드려요.")
+ $("ranking").innerHTML=empty("crown","집계가 시작되면 입금자별 누적 금액으로<br>순위를 보여드려요.")
  if(!closed)fetch("./account.json",{cache:"no-store"}).then(r=>r.json()).then(data=>displayAccount(data.number)).catch(()=>$("status").textContent="계좌 정보 확인 중")
  setInterval(update,30000)
 }else refresh()
+
