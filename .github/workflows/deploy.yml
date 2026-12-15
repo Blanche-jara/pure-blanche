@@ -29,6 +29,18 @@ jobs:
       - name: Copy CNAME to build
         run: cp web/CNAME build/web/CNAME
 
+      - name: Include public birthday transfer details
+        env:
+          PUBLIC_NUMBER: ${{ secrets.BIRTHDAY_PUBLIC_ACCOUNT }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, pathlib
+          from datetime import datetime, timezone, timedelta
+          number = os.environ.get("PUBLIC_NUMBER", "").strip()
+          today = datetime.now(timezone(timedelta(hours=9)))
+          if re.fullmatch(r"[0-9]{4}-[0-9]{3}-[0-9]{6}", number) and today.strftime("%Y%m%d") < "20261228":
+              pathlib.Path("build/web/birthday/account.json").write_text(json.dumps({"number": number}))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web

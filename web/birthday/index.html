@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Birthday Fund · Keychron Orca Echo</title>
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></symbol>
@@ -26,16 +26,18 @@
 <div class="money"><strong id="raised">$0</strong> / $227 <b id="ratio">0%</b></div>
 <div class="track" role="progressbar" aria-label="달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
 <div class="won"><span id="total">0원 모였어요</span><span>목표 340,500원</span></div>
-<button id="join"><svg><use href="#gift"/></svg>생일 선물 보태기</button>
+<div id="bank" hidden><div>우리은행<strong id="number"></strong></div><button id="copyBank" aria-label="계좌번호 복사"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>복사</button></div><button id="join"><svg><use href="#gift"/></svg>생일 선물 보태기</button>
 </div>
 </section>
 <div class="boards"><section class="card ledger">
 <div class="row"><h2><span data-art="coin"></span>실시간 선물 내역 <b id="count">0</b></h2><small id="status"></small></div>
 <div id="list" aria-live="polite"></div><button hidden id="more">더 보기</button>
 </section>
-<section class="card rank"><div class="row"><h2><span data-art="crown"></span>선물 랭킹 <em>TOP 5</em></h2></div><div id="ranking"></div></section></div><footer>우리은행 입금 알림 기준 <i>·</i> 1 USD = 1,500원 <i>·</i> 12월 27일 23:59 마감 (한국 시간)</footer>
+<section class="card rank"><div class="row"><h2><span data-art="crown"></span>선물 랭킹 <em>TOP 5</em></h2></div><div id="ranking"></div></section></div><footer>우리은행 최근 알림 잔액 기준 <i>·</i> 1 USD = 1,500원 <i>·</i> 12월 27일 23:59 마감 (한국 시간)</footer>
 </main>
 <dialog><form method="dialog"><button aria-label="닫기">×</button></form><span data-art="cake"></span><h2 id="heading"></h2><p id="details"></p><button id="copy"></button></dialog>
 <div role="status" id="toast"></div>
 </body></html>
+
+
 
