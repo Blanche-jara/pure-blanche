@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Fund · Keychron Orca Echo</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6.3-4M9 13.5l6.3 4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header><div class="brand"><span data-art="cake"></span>Birthday Fund</div><button id="sharing"><svg><use href="#share"/></svg>공유하기</button></header>
+<main>
+<section class="card hero">
+<div class="gallery">
+<img id="photo" src="2.jpg" alt="Keychron Orca Echo 분리형 키보드">
+<div class="sticker" data-art="heart"></div>
+<button id="prev" aria-label="이전 사진"><svg><use href="#arrow"/></svg></button>
+<button id="next" aria-label="다음 사진"><svg><use href="#arrow"/></svg></button>
+<div id="dots"></div>
+</div>
+<div class="info">
+<div class="date"><b id="dday"></b>2026. 12. 28 <span>·</span> 생일</div>
+<h1>Keychron Orca Echo</h1>
+<p>올해 생일엔 이 키보드를 갖고 싶어요!</p>
+<a href="https://www.kickstarter.com/projects/keytron/keychron-orca-echo-split-keyboard-with-built-in-trackball?ref=user_menu" target="_blank" rel="noopener noreferrer">Kickstarter에서 보기 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="money"><strong id="raised">$0</strong> / $227 <b id="ratio">0%</b></div>
+<div class="track" role="progressbar" aria-label="달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+<div class="won"><span id="total">0원 모였어요</span><span>목표 340,500원</span></div>
+<button id="join"><svg><use href="#gift"/></svg>생일 선물 보태기</button>
+</div>
+</section>
+<div class="boards"><section class="card ledger">
+<div class="row"><h2><span data-art="coin"></span>실시간 선물 내역 <b id="count">0</b></h2><small id="status"></small></div>
+<div id="list" aria-live="polite"></div><button hidden id="more">더 보기</button>
+</section>
+<section class="card rank"><div class="row"><h2><span data-art="crown"></span>선물 랭킹 <em>TOP 5</em></h2></div><div id="ranking"></div></section></div><footer>우리은행 입금 알림 기준 <i>·</i> 1 USD = 1,500원 <i>·</i> 12월 27일 23:59 마감 (한국 시간)</footer>
+</main>
+<dialog><form method="dialog"><button aria-label="닫기">×</button></form><span data-art="cake"></span><h2 id="heading"></h2><p id="details"></p><button id="copy"></button></dialog>
+<div role="status" id="toast"></div>
+</body></html>
+
