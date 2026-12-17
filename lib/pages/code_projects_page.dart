@@ -104,18 +104,18 @@ class _ProjectData {
   });
 }
 
-const _shellRelease = 'https://github.com/Blanche-jara/pure-blanche/releases/download/shell-v0.4.0/';
+const _shellRelease = 'https://github.com/Blanche-jara/pure-blanche/releases/download/shell-v0.5.0/';
 
 const _projects = [
   _ProjectData(
     title: '등딱지 · SheLL',
-    subtitle: 'shell  /  v0.4.0',
+    subtitle: 'shell  /  v0.5.0',
     description: '내 PC와 휴대폰 사이에서 메시지와 파일을 주고받는 개인 채팅방. 등록에는 소유자의 공용 PIN이 필요합니다.',
     techTags: ['Flutter', 'Firebase', 'Google Drive'],
     features: [
       '텍스트·사진·동영상·파일 공유와 이어 올리기',
       '파일명·확장자·날짜 검색과 용량순 정리',
-      '기기 관리와 Windows 백그라운드 실행',
+      '자동 업데이트와 Android 업로드 진행 알림',
     ],
     icon: Icons.devices_rounded,
     type: 'shell',
