@@ -1,0 +1,34 @@
+name: Retire SheLL 0.8 migration APK
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,14,24,34,44,54 * 17,18 12 *'
+permissions:
+  contents: write
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    if: github.repository == 'Blanche-jara/pure-blanche'
+    steps:
+      - name: Remove only the temporary migration APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target="repos/Blanche-jara/pure-blanche/releases"
+          if ! gh api "$target/tags/shell-v0.8.0" > release.json; then
+            echo 'No active migration yet'
+            exit 0
+          fi
+          id=$(jq -r '.assets[] | select(.name=="SheLL-Android.apk") | .id' release.json)
+          if [ -z "$id" ]; then echo 'Already retired'; exit 0; fi
+          [[ $id =~ ^[0-9]+$ ]]
+          created=$(jq -r '.assets[] | select(.name=="SheLL-Android.apk") | .created_at' release.json)
+          age=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          if (( age < 79200 )); then
+            ok=$(curl -fsS --max-time 15 'https://shell-ypl7t7x96m.pureblancheditor.workers.dev/migration/8' | jq -r '.complete' || true)
+            if [ "$ok" != true ]; then echo 'Migration active'; exit 0; fi
+          fi
+          gh api --method DELETE "$target/assets/$id"
+          echo 'Migration APK retired'
