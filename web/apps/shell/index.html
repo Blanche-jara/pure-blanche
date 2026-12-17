@@ -3,6 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#121417">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self' https://shell-ypl7t7x96m.pureblancheditor.workers.dev; base-uri 'none'">
 <title>등딱지 · SheLL 다운로드</title>
 <style>
 *{box-sizing:border-box}
@@ -20,16 +22,27 @@ a span{font:600 13px Consolas,monospace;white-space:nowrap}
 aside{font-size:13px;color:#b6bccb;margin-top:22px}
 img{display:block;width:100%;border-radius:18px;box-shadow:0 25px 70px #0006;height:auto}
 @media(max-width:760px){main{display:flex;flex-direction:column;gap:32px;max-width:540px}p{font-size:16px}a{padding:14px 16px}}
+form{margin:18px 0}label{font-size:15px;font-weight:700}input,button{font:inherit;border:0;border-radius:12px;padding:13px;min-width:0}input{margin:8px 0 6px;display:block;width:100%;background:#fff;color:#151720;font-size:19px;letter-spacing:8px}input::placeholder{font-size:15px;letter-spacing:0}
+button{cursor:pointer;font-weight:700;background:#c6f998;color:#161a1c;flex:1}button:last-child{background:#bfbeeb}button:hover{filter:brightness(1.1)}.buttons{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.error{display:none;color:#ffaca4;font-size:14px}.error:target{display:block}a:first-of-type{color:#fff;background:#292c35;border-color:#434653}
+@media(max-width:760px){section{width:100%}img{max-width:360px}}
 </style>
 <main>
 <section>
-<small>PRIVATE CHAT &nbsp; / &nbsp; v0.7.0</small>
+<small>PRIVATE CHAT &nbsp; / &nbsp; v0.8.0</small>
 <h1>SheLL<span>등딱지</span></h1>
 <p>PC에서 보낸 파일을 휴대폰에서, 휴대폰에서 적은 메모를 PC에서 열어 보세요.</p>
+<form method="post" autocomplete="off" action="https://shell-ypl7t7x96m.pureblancheditor.workers.dev/install/SheLL-Windows-x64.exe">
+<label for="pin">설치 파일 받기 · 공용 PIN</label>
+<input type="password" required name="pin" id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="숫자 6자리">
+<div class="error" id="invalid">PIN을 확인하세요.</div>
+<div class="error" id="wait">시도 횟수를 초과했습니다. 잠시 후 다시 시도하세요.</div>
+<div class="error" id="offline">잠시 후 다시 시도하세요.</div>
+<div class="buttons"><button type="submit">Windows EXE ↓</button><button type="submit" formaction="https://shell-ypl7t7x96m.pureblancheditor.workers.dev/install/SheLL-Android.apk">Android APK ↓</button></div>
+</form>
+<aside>Windows 10/11 x64 · Android 7 이상<br>등록된 기기는 자동으로 업데이트됩니다. Android에서 설치 확인을 요청할 수 있습니다.</aside>
 <a href="https://pure-blanche.com/shell" target="_blank" rel="noopener noreferrer">웹으로 열기 <span>임시 접속 ↗</span></a>
-<a href="https://github.com/Blanche-jara/pure-blanche/releases/download/shell-v0.7.0/SheLL-Windows-x64.exe" target="_blank" rel="noopener noreferrer">Windows 다운로드 <span>EXE · x64 ↓</span></a>
-<a href="https://github.com/Blanche-jara/pure-blanche/releases/download/shell-v0.7.0/SheLL-Android.apk" target="_blank" rel="noopener noreferrer">Android 다운로드 <span>APK ↓</span></a>
-<aside>Windows 10/11 x64 · Android 7 이상<br>설치된 버전은 앱에서 확인할 수 있으며 새 버전이 나오면 알림을 받습니다. Android에서 설치 확인이 필요할 수 있습니다.<br>웹에서는 등록된 앱의 설정에서 임시 링크를 활성화한 뒤 5분 안에 공용 PIN을 입력하세요. 한 번만 연결됩니다.</aside>
+
+<aside>웹에서는 등록된 기기에서 임시 링크를 활성화한 후 5분 안에 PIN을 입력하세요.</aside>
 </section>
 <img src="welcome.png" width="1040" height="830" alt="등딱지에서 기기 이름과 공용 PIN을 입력하는 첫 화면">
 </main>

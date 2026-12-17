@@ -104,16 +104,16 @@ class _ProjectData {
   });
 }
 
-const _shellRelease = 'https://github.com/Blanche-jara/pure-blanche/releases/download/shell-v0.7.0/';
+const _shellRelease = 'https://pure-blanche.com/apps/shell/';
 
 const _projects = [
   _ProjectData(
     title: '등딱지 · SheLL',
-    subtitle: 'shell  /  v0.7.0',
+    subtitle: 'shell  /  v0.8.0',
     description: '내 PC와 휴대폰 사이에서 메시지와 파일을 주고받는 개인 채팅방. 앱 설정에서 임시 링크를 활성화하면 웹에서도 PIN으로 연결할 수 있습니다.',
     techTags: ['Flutter', 'Firebase', 'Google Drive'],
     features: [
-      '텍스트·사진·동영상·파일 공유와 이어 올리기',
+      '사진·동영상 미리보기와 묶음 전송, 파일 이어 올리기',
       '파일명·확장자·날짜 검색과 용량순 정리',
       '새 버전 알림과 자동 업데이트, Android 업로드 진행 알림',
     ],
@@ -500,8 +500,7 @@ class _CodeProjectCardState extends State<_CodeProjectCard> {
                 runSpacing: 8,
                 children: [
                   _DownloadButton(url: 'https://pure-blanche.com/shell', label: '웹 접속'),
-                  _DownloadButton(url: '${_shellRelease}SheLL-Windows-x64.exe', label: 'Windows EXE'),
-                  _DownloadButton(url: '${_shellRelease}SheLL-Android.apk', label: 'Android APK'),
+                  _DownloadButton(url: _shellRelease, label: 'PIN으로 EXE · APK 받기'),
                 ],
               ),
               const SizedBox(height: 16),
