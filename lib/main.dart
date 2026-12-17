@@ -47,6 +47,10 @@ class PureBlancheApp extends StatelessWidget {
       routes: {
         '/': (_) => const MainPage(),
         '/code': (_) => const CodeProjectsPage(),
+        '/app/shell': (_) => const HtmlAppPage(
+              title: '등딱지 · SheLL',
+              htmlPath: 'apps/shell/index.html',
+            ),
         '/video': (_) => const VideoProjectsPage(),
         '/guestbook': (_) => const GuestbookPage(),
         // 숨김 관리자 진입점(#/admin). 비밀번호 통과 시 전체 글 수정/삭제.

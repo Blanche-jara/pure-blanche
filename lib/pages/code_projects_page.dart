@@ -104,7 +104,23 @@ class _ProjectData {
   });
 }
 
+const _shellRelease = 'https://github.com/Blanche-jara/pure-blanche/releases/download/shell-v0.4.0/';
+
 const _projects = [
+  _ProjectData(
+    title: '등딱지 · SheLL',
+    subtitle: 'shell  /  v0.4.0',
+    description: '내 PC와 휴대폰 사이에서 메시지와 파일을 주고받는 개인 채팅방. 등록에는 소유자의 공용 PIN이 필요합니다.',
+    techTags: ['Flutter', 'Firebase', 'Google Drive'],
+    features: [
+      '텍스트·사진·동영상·파일 공유와 이어 올리기',
+      '파일명·확장자·날짜 검색과 용량순 정리',
+      '기기 관리와 Windows 백그라운드 실행',
+    ],
+    icon: Icons.devices_rounded,
+    type: 'shell',
+    route: '/app/shell',
+  ),
   _ProjectData(
     title: 'SWORD +38',
     subtitle: 'sword-upgrade',
@@ -478,6 +494,18 @@ class _CodeProjectCardState extends State<_CodeProjectCard> {
             ),
             const SizedBox(height: 20),
 
+            if (p.type == 'shell') ...[
+              const Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _DownloadButton(url: '${_shellRelease}SheLL-Windows-x64.exe', label: 'Windows EXE'),
+                  _DownloadButton(url: '${_shellRelease}SheLL-Android.apk', label: 'Android APK'),
+                ],
+              ),
+              const SizedBox(height: 16),
+            ],
+
             // Tech tags
             Wrap(
               spacing: 8,
@@ -675,6 +703,7 @@ class _TypeBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (label, color, isWeb) = switch (type) {
       'flutter' => ('Flutter App', AppColors.softPurple, false),
+      'shell' => ('PC + Android', AppColors.infoTeal, false),
       'windows' => ('Windows App', AppColors.infoTeal, false),
       _ => ('Web', AppColors.signalGreen, true),
     };
