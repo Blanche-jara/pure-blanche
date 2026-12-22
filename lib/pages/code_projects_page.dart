@@ -111,13 +111,13 @@ const _projects = [
     title: 'Ticon',
     subtitle: '사진 이모티콘 만들기',
     description:
-        '사진 한 장에 나만의 한마디를 더해 보세요. '
+        '여러 사진에 각각 다른 문구를 넣어 이모티콘을 만들어 보세요. '
         '사진은 서버로 전송되지 않고 브라우저 안에서만 편집됩니다.',
     techTags: ['React', 'TypeScript', 'Canvas'],
     features: [
       '정사각형 자동 자르기와 사진 확대·회전',
       '텍스트 레이어, 상단·하단 배치와 자유 이동',
-      '크기를 지정해 PNG 또는 JPG로 저장',
+      'PNG·JPG 개별 저장 또는 ZIP으로 한 번에 저장',
     ],
     icon: Icons.add_reaction_outlined,
     type: 'web',
