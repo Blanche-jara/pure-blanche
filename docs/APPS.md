@@ -1,20 +1,22 @@
 # Pure Blanche — 코드 프로젝트 서브앱 레퍼런스
 
-> `/code`(`CodeProjectsPage`)에 카드로 노출되는 **13개 코드 프로젝트**의 상세 레퍼런스다.
+> `/code`(`CodeProjectsPage`)에 카드로 노출되는 **15개 코드 프로젝트**의 상세 레퍼런스다.
 > 출처: `lib/pages/code_projects_page.dart`(카드 데이터) + `lib/main.dart`(라우트) + 각 앱 디렉터리.
 > 라우팅·디자인 등 사이트 전체 구조는 [ARCHITECTURE.md](./ARCHITECTURE.md)(특히 3장 라우트, 6장 서브앱 요약) 참조.
 > 코드와 이 문서가 다르면 코드가 정답이며, 발견 즉시 고친다.
 
 ## 개요
 
-총 13개. 실행 방식은 두 가지다.
+총 15개. 실행 방식은 두 가지다.
 
 - **Flutter 인앱(8개)**: `lib/apps/<name>/`의 Dart 위젯을 `AppWrapper`(상단 뒤로가기 바)로 감싸 라우트에 직접 연결.
-- **HTML/사전빌드 임베드(5개)**: `web/apps/<name>/`의 정적 산출물을 `HtmlAppPage`(`lib/apps/web_embed/html_app_page.dart`)가 `iframe`(HtmlElementView)으로 로드.
+- **HTML/사전빌드 임베드(7개)**: `web/apps/<name>/`의 정적 산출물을 `HtmlAppPage`(`lib/apps/web_embed/html_app_page.dart`)가 `iframe`(HtmlElementView)으로 로드.
   이 중 강의 MP3 다운로더는 사이트에서 실행하는 앱이 아니라 Windows 프로그램의 소개·다운로드 페이지다.
 
 | 앱 | 라우트 | 타입 | 위치 | 한 줄 목적 | 외부 링크 |
 |----|--------|------|------|-----------|-----------|
+| Ticon | `/app/ticon` | Web | `web/apps/ticon/` | 사진과 문구로 만드는 1:1 이모티콘 편집기 | [바로 열기](https://pure-blanche.com/apps/ticon/) |
+| 등딱지 · SheLL | `/app/shell` | Web | `web/apps/shell/` | PC와 휴대폰 사이의 개인 채팅 | [웹 접속](https://pure-blanche.com/shell) |
 | SWORD +38 | `/app/sword-upgrade` | Flutter | `lib/apps/sword_upgrade/` | 픽셀 검 강화·수집 게임 | [플레이](https://pure-blanche.com/#/app/sword-upgrade) |
 | Jara Holdem Timer | `/app/jara-holdem` | Flutter | `lib/apps/jara_holdem/` | 포커 토너먼트 블라인드 타이머 & 매니저 | [APK](https://drive.google.com/file/d/1UsKiAJHPsZe6JUVeP9EOWsg511bBOVSg/view?usp=sharing) |
 | Who's the Nut? | `/app/whos-the-nut` | Flutter | `lib/apps/whos_the_nut/` | 너트 핸드 맞히기 + 사이드팟 분배 미니게임 | [APK](https://drive.google.com/file/d/1SliqndoB7B_Uoyxa52ZeaueQx3krhbeW/view?usp=sharing) · 정책/패치노트(`web/apps/whos-the-nut/`) |

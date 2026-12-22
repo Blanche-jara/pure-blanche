@@ -47,6 +47,10 @@ class PureBlancheApp extends StatelessWidget {
       routes: {
         '/': (_) => const MainPage(),
         '/code': (_) => const CodeProjectsPage(),
+        '/app/ticon': (_) => const HtmlAppPage(
+              title: 'Ticon · 이모티콘 만들기',
+              htmlPath: 'apps/ticon/index.html',
+            ),
         '/app/shell': (_) => const HtmlAppPage(
               title: '등딱지 · SheLL',
               htmlPath: 'apps/shell/index.html',
