@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pure Blanche</title>
+<body style="font:14px system-ui;text-align:center;padding:20vh 1rem;color:#555">
+<p id="status">공유받은 링크 전체를 열어 주세요.</p>
+<script type="module">
+const [token,anchor] = location.hash.slice(1).split(':');
+const status = document.querySelector('#status');
+async function openPage() {
+  status.textContent='불러오는 중…';
+  const bytes = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('raw',bytes(token.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);
+  const res = await fetch('/portfolio/401a65f4023e41d20e7c0950.bin');
+  if(!res.ok) throw Error();
+  const data = new Uint8Array(await res.arrayBuffer());
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
+  const {pages,files} = JSON.parse(new TextDecoder().decode(plain));
+  const html = pages[location.pathname.replace(/index\.html$/,'')];
+  const doc = new DOMParser().parseFromString(html,'text/html');
+  const urls = {};
+  function urlFor(path) {
+    const [type,b64] = files[path];
+    return urls[path] ??= URL.createObjectURL(new Blob([bytes(b64)],{type}));
+  }
+  for(const el of doc.querySelectorAll('[src],[href],[data-still]')) {
+    for(const attr of ['src','href','data-still']) {
+      const value=el.getAttribute(attr);
+      if(!value || value.startsWith('#')) continue;
+      const url=new URL(value,location.href);
+      if(url.origin!==location.origin) continue;
+      if(Object.hasOwn(files,url.pathname)) el.setAttribute(attr,urlFor(url.pathname));
+      if(Object.hasOwn(pages,url.pathname)) {
+        url.hash=token+(url.hash ? ':'+url.hash.slice(1) : '');
+        el.setAttribute(attr,url.href);
+      }
+    }
+  }
+  const scripts=[...doc.querySelectorAll('script')];
+  scripts.forEach(s=>s.remove());
+  doc.head.append(document.querySelector('meta[name=referrer]'));
+  document.documentElement.replaceChildren(doc.head,doc.body);
+  for(const s of scripts) {
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.type=s.type;
+      script.onload=resolve;
+      script.onerror=reject;
+      script.src=s.src;
+      document.head.append(script);
+    });
+  }
+  if(anchor) document.getElementById(anchor)?.scrollIntoView();
+}
+if(/^[\w-]{43}$/.test(token)) openPage().catch(()=>status.textContent='링크를 확인하고 다시 열어 주세요.');
+else window.addEventListener('hashchange',()=>location.reload());
+</script>
+</body></html>
