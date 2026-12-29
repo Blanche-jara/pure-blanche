@@ -1,64 +1,80 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Birthday Fund · Keychron Orca Echo</title>
-<meta name="description" content="올해 생일 선물은 딱 하나만 받기로 했습니다.">
+<title>교체 펀딩 · 노이즈캔슬링 수면용 이어폰</title>
+<meta name="description" content="수면용 이어폰 교체에 함께해 주세요. 169,000원이 모이면 마감해요.">
 <link rel="canonical" href="https://pure-blanche.com/birthday/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="Birthday Fund">
+<meta property="og:site_name" content="교체 펀딩">
 <meta property="og:url" content="https://pure-blanche.com/birthday/">
-<meta property="og:title" content="Birthday Fund · Keychron Orca Echo">
-<meta property="og:description" content="올해 생일 선물은 딱 하나만 받기로 했습니다.">
-<meta property="og:image" content="https://pure-blanche.com/birthday/birthday-cake.jpg">
+<meta property="og:title" content="교체 펀딩 · 노이즈캔슬링 수면용 이어폰">
+<meta property="og:description" content="수면용 이어폰 교체에 함께해 주세요. 169,000원이 모이면 마감해요.">
+<meta property="og:image" content="https://pure-blanche.com/birthday/sleep.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="분홍 배경에 픽셀 케이크와 생일 펀딩 문구">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="연보라색 수면용 이어폰과 충전 케이스">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=9"><script defer src="app.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=sleep1"><script defer src="app.js?v=sleep1"></script>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></symbol>
 <symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6.3-4M9 13.5l6.3 4"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </svg>
-<header><div class="brand"><span data-art="cake"></span>Birthday Fund<button id="about" aria-label="이 웹사이트는 뭔가요?" aria-haspopup="dialog">?</button></div><button id="sharing"><svg><use href="#share"/></svg>공유하기</button></header>
+<header><div class="brand"><span data-art="moon"></span>교체 펀딩<button id="about" aria-label="이 웹사이트는 뭔가요?" aria-haspopup="dialog">?</button></div><button id="sharing"><svg><use href="#share"/></svg>공유하기</button></header>
 <main>
 <section class="card hero">
 <div class="gallery">
-<img id="photo" src="2.jpg" alt="Keychron Orca Echo 분리형 키보드">
+<img id="photo" src="sleep.jpg" alt="연보라색 수면용 이어폰과 충전 케이스">
 <div class="sticker" data-art="heart"></div>
-<button id="prev" aria-label="이전 사진"><svg><use href="#arrow"/></svg></button>
-<button id="next" aria-label="다음 사진"><svg><use href="#arrow"/></svg></button>
-<div id="dots"></div>
+<div class="sky" aria-hidden="true"><span data-art="moon"></span><i></i><i></i><i></i></div>
 </div>
 <div class="info">
 <div class="intro">
-<div class="date"><b id="dday"></b>2026. 12. 28 <span>·</span> 생일</div>
-<h1>Keychron Orca Echo</h1>
-
-<a href="https://www.kickstarter.com/projects/keytron/keychron-orca-echo-split-keyboard-with-built-in-trackball?ref=user_menu" target="_blank" rel="noopener noreferrer">Kickstarter에서 보기 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="date"><b id="phase">교체 펀딩</b> <span>목표 달성 시 마감</span></div>
+<h1>노이즈캔슬링 수면용 이어폰</h1>
+<div class="product"><span>앤커 사운드코어 Sleep A30</span><a href="https://link.coupang.com/a/jRK21xQVz2" rel="noopener noreferrer" target="_blank">쿠팡에서 보기 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <div id="thanks" hidden role="status">
 <h2><span data-art="crown"></span>목표 달성!</h2>
-<p id="message"></p>
+<p>함께해 주셔서 고마워요. 펀딩을 마감했어요.</p>
 </div>
 </div>
 <div class="progress">
-<div class="money"><strong id="raised">$0</strong> <span>/ $<span id="goal">247</span></span> <b id="ratio">0%</b></div>
+<div class="money"><strong id="raised">0원</strong><b id="ratio">0%</b></div>
 <div class="track" role="progressbar" aria-label="달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
-<div class="won"><span id="total">0원 모였어요</span><span id="target">목표 370,500원</span></div>
+<div class="won"><span id="total">169,000원 남았어요</span><span id="target">목표 169,000원</span></div>
 </div>
 <div class="actions">
-<div id="bank" hidden><div>우리은행<strong id="number"></strong></div><button id="copyBank" aria-label="계좌번호 복사"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>복사</button></div><button id="join"><svg><use href="#gift"/></svg>생일 선물 보태기</button>
+<div id="bank" hidden><div>우리은행<strong id="number"></strong></div><button id="copyBank" aria-label="계좌번호 복사"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>복사</button></div><button id="join" disabled><svg><use href="#gift"/></svg>펀딩 참여하기</button>
 </div>
 </div>
 </section>
-<div class="boards"><section class="card ledger">
-<div class="row"><h2><span data-art="coin"></span>선물 내역 <b id="count">0</b></h2><small id="status"></small></div>
+<div class="boards">
+<section class="card ledger">
+<div class="row"><h2><span data-art="coin"></span>입금 내역 <b id="count">0</b></h2><small id="status" role="status"></small></div>
 <div id="list" aria-live="polite"></div><button hidden id="more">더 보기</button>
 </section>
-<section class="card rank"><div class="row"><h2><span data-art="crown"></span>선물 랭킹 <em>TOP 5</em></h2></div><div id="ranking"></div></section></div>
+<details class="card rank" open>
+<summary class="row"><h2><span data-art="crown"></span>이번 펀딩 순위</h2><span class="toggle"></span></summary>
+<div id="ranking"></div>
+</details>
+</div>
+<details class="card archive" id="archive">
+<summary><img src="2.jpg" alt=""><span class="past"><small>지난 생일 펀딩 · 마감</small><b>Keychron Orca Echo</b></span><b id="pastTotal"></b><span class="toggle"></span></summary>
+<div id="pastStatus" role="status"></div>
+<div class="boards" id="pastBoards" hidden>
+<section class="ledger">
+<div class="row"><h2><span data-art="coin"></span>지난 입금 내역 <b id="pastCount"></b></h2></div>
+<div id="pastList"></div>
+</section>
+<details class="rank" open>
+<summary class="row"><h2><span data-art="crown"></span>지난 펀딩 순위</h2><span class="toggle"></span></summary>
+<div id="pastRanking"></div>
+</details>
+</div>
+</details>
 </main>
-<dialog aria-labelledby="heading" aria-describedby="details"><form method="dialog"><button aria-label="닫기">×</button></form><span data-art="cake"></span><h2 id="heading"></h2><p id="details"></p><button id="copy"></button></dialog>
+<dialog aria-labelledby="heading" aria-describedby="details"><form method="dialog"><button aria-label="닫기">×</button></form><span data-art="moon"></span><h2 id="heading"></h2><p id="details"></p><button id="copy"></button></dialog>
 <div role="status" id="toast"></div>
 </body></html>

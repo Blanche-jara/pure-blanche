@@ -35,10 +35,13 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re, json, pathlib
-          from datetime import datetime, timezone, timedelta
+          from urllib.request import urlopen
           number = os.environ.get("PUBLIC_NUMBER", "").strip()
-          today = datetime.now(timezone(timedelta(hours=9)))
-          if re.fullmatch(r"[0-9]{4}-[0-9]{3}-[0-9]{6}", number) and today.strftime("%Y%m%d") < "20261228":
+          with urlopen("https://orca-birthday-fund.pureblancheditor.workers.dev/api/fund", timeout=15) as response:
+              fund = json.load(response)
+          if fund.get("campaign") == "replacement" and fund.get("closed") is False:
+              if not re.fullmatch(r"[0-9]{4}-[0-9]{3}-[0-9]{6}", number):
+                  raise SystemExit("Missing or invalid public transfer account")
               pathlib.Path("build/web/birthday/account.json").write_text(json.dumps({"number": number}))
           PY
       - uses: actions/upload-pages-artifact@v3
