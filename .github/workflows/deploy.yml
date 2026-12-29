@@ -35,13 +35,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re, json, pathlib
-          from urllib.request import urlopen
           number = os.environ.get("PUBLIC_NUMBER", "").strip()
-          with urlopen("https://orca-birthday-fund.pureblancheditor.workers.dev/api/fund", timeout=15) as response:
-              fund = json.load(response)
-          if fund.get("campaign") == "replacement" and fund.get("closed") is False:
-              if not re.fullmatch(r"[0-9]{4}-[0-9]{3}-[0-9]{6}", number):
-                  raise SystemExit("Missing or invalid public transfer account")
+          if re.fullmatch(r"[0-9]{4}-[0-9]{3}-[0-9]{6}", number):
               pathlib.Path("build/web/birthday/account.json").write_text(json.dumps({"number": number}))
           PY
       - uses: actions/upload-pages-artifact@v3
