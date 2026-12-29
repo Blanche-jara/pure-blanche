@@ -123,7 +123,7 @@ h1{font-size:clamp(26px,2.85vw,36px);line-height:1.2;word-break:keep-all}
 #thanks{margin-top:18px;padding:14px;border:var(--edge);border-radius:14px;background:#fff3bd}
 #thanks p{margin:8px 0 0;font-size:15px;color:inherit}
 #join:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}
-#pastBoards[hidden]{display:none}
+.pastBoards[hidden]{display:none}
 summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline:3px solid #8155d0;outline-offset:6px;border-radius:5px}
@@ -137,20 +137,30 @@ details[open]>summary .toggle:after{transform:translateY(2px) rotate(225deg)}
 .archive>summary img{width:80px;height:52px;object-fit:cover;border-radius:9px;border:var(--edge)}
 .past{display:grid;gap:4px;font-size:20px}
 .past small{font-size:14px}
-#pastTotal{margin-left:auto;margin-right:12px;font-size:20px}
-#pastStatus:not(:empty){padding-top:18px}
-#pastBoards{border-top:2px dashed #e7e2ee;padding-top:24px}
+.pastTotal{margin-left:auto;margin-right:12px;font-size:20px}
+.pastStatus:not(:empty){padding-top:18px}
+.pastBoards{border-top:2px dashed #e7e2ee;padding-top:24px}
 @media(max-width:900px){
  .archive{margin-top:21px}
  .archive>summary{display:grid;grid-template-columns:52px 1fr auto;gap:3px 9px}
  .archive>summary img{width:52px;height:52px;grid-row:1/3}
  .past{font-size:16px;gap:2px}
  .past small{font-size:12px}
- #pastTotal{margin:0;grid-column:2;font-size:15px}
+ .pastTotal{margin:0;grid-column:2;font-size:15px}
  .archive>summary .toggle{grid-column:3;grid-row:1/3}
  .product,.product a,.toggle{font-size:13px}
  .product{column-gap:10px}
  h1{font-size:clamp(21px,6.65vw,32px)}
  .gallery{max-height:390px;width:100%}
 }
-@media(max-width:370px){.archive>summary img{display:none}.archive>summary{grid-template-columns:1fr auto}.archive>summary .toggle{grid-column:2}#pastTotal{grid-column:1}.item time{font-size:10px}}
+@media(max-width:370px){.archive>summary img{display:none}.archive>summary{grid-template-columns:1fr auto}.archive>summary .toggle{grid-column:2}.pastTotal{grid-column:1}.item time{font-size:10px}}
+
+.office{font-size:.72em;white-space:nowrap;color:#643faf}
+h1{font-size:clamp(24px,2.65vw,34px);text-wrap:balance}
+.historyTitle{margin:36px 0 0}
+.historyTitle+.archive,.archive+.archive{margin-top:18px}
+.pastStatus{font-size:15px;line-height:1.5;word-break:keep-all}
+#credit{font-size:14px;font-weight:650;color:#5d4787;margin:-9px 0 20px;word-break:keep-all}
+.carry{font-size:12px;font-weight:750;background:#f5efff;color:#623dab;border-radius:6px;padding:3px 7px}
+@media(max-width:900px){h1{font-size:clamp(19px,5.65vw,31px)}.past b{font-size:15px}.past{min-width:0}.past small{word-break:keep-all}.pastTotal{font-size:15px}}
+@media(max-width:520px),(min-width:901px) and (max-width:1050px){.special .carry{grid-column:2;grid-row:2;justify-self:start;padding:1px 5px;font-size:11px}}
