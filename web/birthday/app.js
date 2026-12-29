@@ -31,6 +31,11 @@ function displayAccount(number){
  $("join").disabled=!account||closed
  $("bank").hidden=!account||closed
  $("number").textContent=closed?"":account
+ if(!account&&$("heading").textContent==="펀딩 참여하기"){
+  if(dialog.open)dialog.close()
+  $("details").textContent=""
+  $("copy").onclick=null
+ }
 }
 $("copyBank").onclick=async()=>{
  if(!account||closed)return
@@ -98,15 +103,18 @@ function renderBoards(rows,list,ranking,count,limit=rows.length){
 }
 $("more").onclick=()=>{limit+=10;render()}
 let loaded=false,timer,loading=false
-const endpoint=hosted?"https://orca-birthday-fund.pureblancheditor.workers.dev/api/fund":"/api/fund"
+const api=hosted?"https://orca-birthday-fund.pureblancheditor.workers.dev/api":"/api"
 async function getFund(archive=false){
- const response=await fetch(endpoint+(archive?"/orca":""),{cache:"no-store",signal:AbortSignal.timeout(8000),credentials:"omit"})
+ const response=await fetch(api+(archive?"/fund/orca":"/fund"),{cache:"no-store",signal:AbortSignal.timeout(8000),credentials:"omit"})
  if(!response.ok)throw Error()
  const data=await response.json()
  if(data.campaign!==(archive?"orca":"replacement")||!Number.isSafeInteger(data.balance)||!Number.isSafeInteger(data.goal)||data.goal<=0||typeof data.closed!=="boolean"||!Array.isArray(data.gifts))throw Error()
  return data
 }
+let gettingArchive=false
 async function loadArchive(){
+ if(gettingArchive)return
+ gettingArchive=true
  $("pastStatus").textContent="지난 기록을 불러오고 있어요."
  try{
   const data=await getFund(true)
@@ -116,7 +124,7 @@ async function loadArchive(){
   $("pastStatus").textContent=""
  }catch{
   $("pastStatus").textContent="지난 기록을 불러오지 못했어요. 다시 펼쳐 주세요."
- }
+ }finally{gettingArchive=false}
 }
 $("archive").ontoggle=()=>{if($("archive").open&&$("pastBoards").hidden)loadArchive()}
 async function refresh(){
@@ -127,7 +135,10 @@ async function refresh(){
  try{
   const data=await getFund()
   if(!loaded||closed!==data.closed||goal!==data.goal||balance!==data.balance||JSON.stringify(data.gifts)!==JSON.stringify(gifts)){
-   ;({balance,gifts,closed,goal}=data)
+   balance=data.balance
+   gifts=data.gifts
+   closed=data.closed
+   goal=data.goal
    render()
   }
   loaded=true
@@ -135,15 +146,13 @@ async function refresh(){
   $("status").textContent=closed?"마감":"실시간 갱신"
   if(closed){
    displayAccount("")
-   if(dialog.open)dialog.close()
   }else if(hosted&&!account){
-   const res=await fetch("./account.json",{cache:"no-store",signal:AbortSignal.timeout(5000)})
+   const res=await fetch(api+"/transfer",{cache:"no-store",signal:AbortSignal.timeout(5000)})
    if(res.ok)displayAccount((await res.json()).number)
    if(!account)throw Error()
   }
  }catch{
   displayAccount("")
-  if(dialog.open&&$("heading").textContent==="펀딩 참여하기")dialog.close()
   $("status").className=""
   $("status").textContent=location.protocol==="file:"?"미리보기":"연결 끊김"
  }finally{
