@@ -14,7 +14,7 @@ async function openPage() {
   status.textContent='불러오는 중…';
   const bytes = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
   const key = await crypto.subtle.importKey('raw',bytes(token.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);
-  const res = await fetch('/portfolio/401a65f4023e41d20e7c0950.bin');
+  const res = await fetch('/portfolio/72d7499e37349075e847c082.bin');
   if(!res.ok) throw Error();
   const data = new Uint8Array(await res.arrayBuffer());
   const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
